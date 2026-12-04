@@ -1,6 +1,6 @@
 # Contributing Guidelines
 
-Welcome to the AI plugin! Here you'll find information on how to get started contributing to the plugin.
+Welcome to the AI Provider for Google plugin! Here you'll find information on how to get started contributing to the plugin.
 
 ## Merging PRs
 
@@ -8,7 +8,7 @@ All members of the [ai-provider-for-google-maintainers team](https://github.com/
 
 Most PRs will be automatically assigned a release milestone, but please make sure your merged PR was assigned one.  Doing so creates the historical legacy of what code landed when, and makes it possible for all project contributors (even non-technical ones) to access this information.
 
-## Joining the ai--provider-for-google-maintainers team
+## Joining the ai-provider-for-google-maintainers team
 
 If you have 2-3 meaningful accepted contributions, ask in the [#core-ai Slack channel](https://wordpress.slack.com/archives/C08TJ8BPULS) to get added to a specific section of the CODEOWNERS file so you're auto-assigned for PR reviews.
 
@@ -34,7 +34,7 @@ If you’d like a template to follow:
 
 ## Releasing
 
-The following can be copied into a [new, blank GitHub issue](https://github.com/WordPress/ai-provider-for-google/issues) whose title is formatted as `Release version X.Y.Z`.  Once the issue is submitted, the checklist in the body of the issue should be followed to release a new version of the Abilities package.  All references to `X.Y.Z` below should be updated to the actual release version number.
+The following can be copied into a [new, blank GitHub issue](https://github.com/WordPress/ai-provider-for-google/issues) whose title is formatted as `Release version X.Y.Z`.  Once the issue is submitted, the checklist in the body of the issue should be followed to release a new version of the AI Provider for Google plugin.  All references to `X.Y.Z` below should be updated to the actual release version number.
 
 ```
 This issue is for tracking changes for the X.Y.Z release.  Target release date: **DD Month YYYY.**
