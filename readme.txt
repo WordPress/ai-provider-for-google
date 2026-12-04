@@ -3,7 +3,7 @@ Contributors:      wordpressdotorg
 Tags:              ai, google, gemini, artificial-intelligence, connector
 Requires at least: 7.0
 Tested up to:      7.2
-Stable tag:        1.3.0
+Stable tag:        1.3.1
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -49,6 +49,17 @@ No, this plugin requires the PHP AI Client plugin to be installed and activated.
 
 == Changelog ==
 
+= 1.3.1 - 2026-12-04 =
+
+**Changed**
+
+- Bump WordPress tested-up-to version 7.2 ([#59](https://github.com/WordPress/ai-provider-for-google/pull/59)).
+- Bump WordPress minimum supported version to 7.0 ([#59](https://github.com/WordPress/ai-provider-for-google/pull/59)).
+
+**Fixed**
+
+- Handle Gemini candidates without generated content and map newer finish reasons without failing ([#57](https://github.com/WordPress/ai-provider-for-google/pull/57)).
+
 = 1.3.0 - 2026-11-17 =
 
 **Added**
@@ -90,41 +101,9 @@ No, this plugin requires the PHP AI Client plugin to be installed and activated.
 * Gemini tool-calling by preserving `thoughtSignature` values across turns so function calls remain valid in multi-step conversations ([#36](https://github.com/WordPress/ai-provider-for-google/pull/36)).
 * Gemini usage parsing to use Google’s authoritative `totalTokenCount` when available, ensuring prompt tokens are included in reported totals while keeping a backward-compatible fallback for older responses ([#44](https://github.com/WordPress/ai-provider-for-google/pull/44)).
 
-= 1.1.1 - 2026-08-17 =
+Older changelog entries can be found in the [CHANGELOG.md](https://github.com/WordPress/ai-provider-for-google/blob/trunk/CHANGELOG.md) file.
 
-**Changed**
+== Upgrade Notice ==
 
-* Bumped WordPress tested-up-to version 7.1 ([#39](https://github.com/WordPress/ai-provider-for-google/pull/39)).
-
-**Fixed**
-
-* Prevented PHP warning and error-log spam when processing base64-encoded images returned by Google AI ([#29](https://github.com/WordPress/ai-provider-for-google/pull/29)).
-
-= 1.1.0 =
-
-* Add support for aspect ratios with Gemini (multimodal) image generation ([#13](https://github.com/WordPress/ai-provider-for-google/pull/13)).
-* Add a provider logo to the metadata if the ai client version > 1.3.0 ([#20](https://github.com/WordPress/ai-provider-for-google/pull/20)).
-* Fix text and image multimodal support so that it properly works regardless of capability chosen ([#14](https://github.com/WordPress/ai-provider-for-google/pull/14)).
-* Remove `additionalProperties` from the JSON response schema ([#18](https://github.com/WordPress/ai-provider-for-google/pull/18)).
-
-= 1.0.3 =
-
-* Fix critical bug that prevent use of Gemini image models because of lacking file type support annotation.
-
-= 1.0.2 =
-
-* Add plugin directory assets by @shaunandrews in https://github.com/WordPress/ai-provider-for-google/pull/7
-* Update tags in readme.txt by @jeffpaul in https://github.com/WordPress/ai-provider-for-google/pull/9
-* Fix missing input and output modality combinations, fixing usage of Nano Banana (among other problems) by @felixarntz in https://github.com/WordPress/ai-provider-for-google/pull/11
-* Add provider description by @felixarntz in https://github.com/WordPress/ai-provider-for-google/pull/12
-
-= 1.0.1 =
-
-* Initial release of the plugin
-* Support for Gemini text and image generation models
-* Support for Imagen image generation models
-* Function calling support
-
-= 1.0.0 =
-
-* Initial release of the Composer package
+= 1.3.1 =
+This version bumps the WordPress minimum supported version from 6.9 to 7.0.

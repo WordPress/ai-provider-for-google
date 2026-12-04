@@ -876,7 +876,7 @@ class GoogleTextGenerationModelTest extends TestCase
      *
      * @dataProvider candidateWithoutGeneratedContentProvider
      *
-     * @since n.e.x.t
+     * @since 1.3.1
      *
      * @param array<string, mixed> $candidateData  The candidate data from the API response.
      * @param string               $expectedReason The expected finish reason value.
@@ -894,7 +894,7 @@ class GoogleTextGenerationModelTest extends TestCase
     /**
      * Provides candidates without generated content, as returned by the Gemini API.
      *
-     * @since n.e.x.t
+     * @since 1.3.1
      *
      * @return array<string, array{array<string, mixed>, string}>
      */
@@ -939,7 +939,7 @@ class GoogleTextGenerationModelTest extends TestCase
     /**
      * Tests that unknown finish reasons no longer discard generated content.
      *
-     * @since n.e.x.t
+     * @since 1.3.1
      */
     public function testUnknownFinishReasonKeepsContent(): void
     {
@@ -960,7 +960,7 @@ class GoogleTextGenerationModelTest extends TestCase
     /**
      * Tests that candidate content which is not an object is still rejected.
      *
-     * @since n.e.x.t
+     * @since 1.3.1
      */
     public function testCandidateRejectsNonObjectContent(): void
     {
