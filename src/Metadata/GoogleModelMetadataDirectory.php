@@ -224,7 +224,19 @@ class GoogleModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetadata
             new SupportedOption(OptionEnum::customOptions()),
         ];
 
-        $modelsData = (array) $responseData['models'];
+        /*
+         * Hide models Google has retired (the API may still list them, but requests to them fail with a 404).
+         * Their replacements are listed by the API as well, so nothing is lost.
+         */
+        $modelsData = array_values(
+            array_filter(
+                (array) $responseData['models'],
+                static function ($modelData): bool {
+                    $listedId = $modelData['baseModelId'] ?? $modelData['name'] ?? '';
+                    return !GoogleProvider::isRetiredModel((string) $listedId);
+                }
+            )
+        );
 
         $models = array_values(
             array_map(

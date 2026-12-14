@@ -87,7 +87,7 @@ class GoogleEmbeddingGenerationModel extends AbstractApiBasedModel implements Em
         foreach (array_chunk($requests, self::MAX_BATCH_SIZE) as $requestsChunk) {
             $request = new Request(
                 HttpMethodEnum::POST(),
-                GoogleProvider::url("models/{$this->metadata()->getId()}:batchEmbedContents"),
+                GoogleProvider::url('models/' . GoogleProvider::resolveModelId($this->metadata()->getId()) . ':batchEmbedContents'),
                 ['Content-Type' => 'application/json'],
                 ['requests' => $requestsChunk],
                 $this->getRequestOptions()
@@ -123,7 +123,7 @@ class GoogleEmbeddingGenerationModel extends AbstractApiBasedModel implements Em
             throw new InvalidArgumentException('The API requires at least one input.');
         }
 
-        $modelName = 'models/' . $this->metadata()->getId();
+        $modelName = 'models/' . GoogleProvider::resolveModelId($this->metadata()->getId());
         $dimensions = $this->getConfig()->getDimensions();
         $customOptions = $this->getConfig()->getCustomOptions();
 
