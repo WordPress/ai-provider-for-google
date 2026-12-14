@@ -193,6 +193,142 @@ class GoogleModelMetadataDirectoryTest extends TestCase
     }
 
     /**
+     * Tests that Gemini image models advertise text and image generation.
+     *
+     * @dataProvider geminiImageModelProvider
+     *
+     * @since x.x.x
+     *
+     * @param string $modelId The model ID.
+     */
+    public function testGeminiImageModelsAdvertiseImageGeneration(string $modelId): void
+    {
+        $model = $this->parseGenerateContentModel($modelId);
+
+        $this->assertSame(
+            ['text_generation', 'image_generation', 'chat_history'],
+            $this->capabilityValues($model)
+        );
+    }
+
+    /**
+     * Provides Gemini image model IDs as returned by the models endpoint.
+     *
+     * @since x.x.x
+     *
+     * @return array<string, array{string}>
+     */
+    public function geminiImageModelProvider(): array
+    {
+        return [
+            'Nano Banana'          => ['gemini-2.5-flash-image'],
+            'Nano Banana Pro'      => ['gemini-3-pro-image'],
+            'Nano Banana Pro (preview)' => ['gemini-3-pro-image-preview'],
+            'Nano Banana 2'        => ['gemini-3.1-flash-image'],
+            'Nano Banana 2 (preview)' => ['gemini-3.1-flash-image-preview'],
+            'Nano Banana 2 Lite'   => ['gemini-3.1-flash-lite-image'],
+            'Nano Banana 2.1'      => ['gemini-nano-banana-2.1'],
+            'Nano Banana 3'        => ['gemini-nano-banana-3'],
+        ];
+    }
+
+    /**
+     * Tests that Gemini text models do not advertise image generation.
+     *
+     * @since x.x.x
+     */
+    public function testGeminiTextModelsDoNotAdvertiseImageGeneration(): void
+    {
+        $model = $this->parseGenerateContentModel('gemini-3-flash');
+
+        $this->assertSame(['text_generation', 'chat_history'], $this->capabilityValues($model));
+    }
+
+    /**
+     * Tests which Gemini image models advertise the extended aspect ratios.
+     *
+     * @dataProvider extendedAspectRatioProvider
+     *
+     * @since x.x.x
+     *
+     * @param string $modelId The model ID.
+     * @param bool $expected Whether the extended aspect ratios are expected.
+     */
+    public function testExtendedAspectRatios(string $modelId, bool $expected): void
+    {
+        $model = $this->parseGenerateContentModel($modelId);
+
+        $aspectRatios = [];
+        foreach ($model->getSupportedOptions() as $option) {
+            if ($option->getName()->isOutputMediaAspectRatio()) {
+                $aspectRatios = (array) $option->getSupportedValues();
+            }
+        }
+
+        $this->assertContains('16:9', $aspectRatios);
+        foreach (['4:1', '8:1', '1:4', '1:8'] as $extendedAspectRatio) {
+            $this->assertSame($expected, in_array($extendedAspectRatio, $aspectRatios, true), $extendedAspectRatio);
+        }
+    }
+
+    /**
+     * Provides image model IDs and whether they support the extended aspect ratios.
+     *
+     * @since x.x.x
+     *
+     * @return array<string, array{string, bool}>
+     */
+    public function extendedAspectRatioProvider(): array
+    {
+        return [
+            'Nano Banana'     => ['gemini-2.5-flash-image', false],
+            'Nano Banana Pro' => ['gemini-3-pro-image', false],
+            'Nano Banana 2'   => ['gemini-3.1-flash-image', true],
+            'Nano Banana 2.1' => ['gemini-nano-banana-2.1', true],
+            'Nano Banana 3'   => ['gemini-nano-banana-3', true],
+        ];
+    }
+
+    /**
+     * Parses a single model that supports generateContent and returns its metadata.
+     *
+     * @param string $modelId The model ID, without the 'models/' prefix.
+     * @return ModelMetadata The model metadata.
+     */
+    private function parseGenerateContentModel(string $modelId): ModelMetadata
+    {
+        $models = $this->parseModels([
+            'models' => [
+                [
+                    'name' => 'models/' . $modelId,
+                    'supportedGenerationMethods' => ['generateContent', 'countTokens'],
+                ],
+            ],
+        ]);
+
+        $model = $this->findModel($models, $modelId);
+        $this->assertInstanceOf(ModelMetadata::class, $model);
+
+        return $model;
+    }
+
+    /**
+     * Returns the advertised capabilities as plain string values.
+     *
+     * @param ModelMetadata $model The model metadata to inspect.
+     * @return list<string> The advertised capabilities.
+     */
+    private function capabilityValues(ModelMetadata $model): array
+    {
+        return array_map(
+            static function ($capability): string {
+                return $capability->value;
+            },
+            $model->getSupportedCapabilities()
+        );
+    }
+
+    /**
      * Parses a models response payload into a list of model metadata.
      *
      * @param array<string, mixed> $payload The response payload.
