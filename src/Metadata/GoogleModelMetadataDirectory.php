@@ -263,11 +263,15 @@ class GoogleModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetadata
                             str_ends_with($modelId, '-image') ||
                             str_ends_with($modelId, '-image-preview') ||
                             str_ends_with($modelId, '-image-generation') ||
-                            str_starts_with($modelId, 'gemini-2.0-flash-exp')
+                            str_starts_with($modelId, 'gemini-2.0-flash-exp') ||
+                            str_starts_with($modelId, 'gemini-nano-banana-')
                         ) {
                             $modelCaps = $geminiMultimodalImageOutputCapabilities;
                             $modelOptions = $geminiMultimodalImageOutputOptions;
-                            if (str_starts_with($modelId, 'gemini-3.1')) {
+                            if (
+                                str_starts_with($modelId, 'gemini-3.1') ||
+                                str_starts_with($modelId, 'gemini-nano-banana-')
+                            ) {
                                 $modelOptions = array_map(
                                     static function (SupportedOption $option) use ($gemini31ImageAspectRatios) {
                                         if ($option->getName()->isOutputMediaAspectRatio()) {
