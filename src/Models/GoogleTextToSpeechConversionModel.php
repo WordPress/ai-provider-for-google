@@ -93,7 +93,7 @@ class GoogleTextToSpeechConversionModel extends AbstractApiBasedModel implements
 
         $request = new Request(
             HttpMethodEnum::POST(),
-            GoogleProvider::url("models/{$this->metadata()->getId()}:generateContent"),
+            GoogleProvider::url('models/' . GoogleProvider::resolveModelId($this->metadata()->getId()) . ':generateContent'),
             ['Content-Type' => 'application/json'],
             $params,
             $this->getRequestOptions()
