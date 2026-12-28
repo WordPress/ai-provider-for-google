@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+// This test bootstrap loads autoloaders and defines ABSPATH for the package autoloader.
+// phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
+
 $composerAutoload = dirname(__DIR__) . '/vendor/autoload.php';
 $sdkAutoload = getenv('PHP_AI_CLIENT_AUTOLOAD');
 if (file_exists($composerAutoload)) {
