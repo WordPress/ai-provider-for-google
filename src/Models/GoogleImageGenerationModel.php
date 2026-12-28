@@ -110,7 +110,7 @@ class GoogleImageGenerationModel extends AbstractApiBasedModel implements ImageG
 
         $request = new Request(
             HttpMethodEnum::POST(),
-            GoogleProvider::url("models/{$this->metadata()->getId()}:predict"),
+            GoogleProvider::url('models/' . GoogleProvider::resolveModelId($this->metadata()->getId()) . ':predict'),
             ['Content-Type' => 'application/json'],
             $params,
             $this->getRequestOptions()

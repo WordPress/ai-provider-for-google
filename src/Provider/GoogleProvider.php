@@ -31,6 +31,61 @@ use WordPress\GoogleAiProvider\Models\GoogleTextToSpeechConversionModel;
 class GoogleProvider extends AbstractApiProvider
 {
     /**
+     * Models that Google has retired for new users, mapped to their replacements.
+     *
+     * Google's models endpoint can keep listing a retired model even though requests to it fail with a 404
+     * ("no longer available to new users"). These models are hidden from the discovered model list and any
+     * request that still references one (e.g. a saved preference) is transparently sent to the replacement.
+     *
+     * @since 1.3.2
+     *
+     * @var array<string, string>
+     */
+    private const RETIRED_MODEL_REPLACEMENTS = [
+        'gemini-4-argon' => 'gemini-4-carbon',
+    ];
+
+    /**
+     * Checks whether a model ID has been retired by Google.
+     *
+     * @since 1.3.2
+     *
+     * @param string $modelId The model ID, with or without the `models/` prefix.
+     * @return bool True if the model is retired, false otherwise.
+     */
+    public static function isRetiredModel(string $modelId): bool
+    {
+        return isset(self::RETIRED_MODEL_REPLACEMENTS[self::stripModelPrefix($modelId)]);
+    }
+
+    /**
+     * Resolves a model ID to one that is currently available, replacing retired models.
+     *
+     * @since 1.3.2
+     *
+     * @param string $modelId The model ID, with or without the `models/` prefix.
+     * @return string The model ID to use in API requests (without the `models/` prefix).
+     */
+    public static function resolveModelId(string $modelId): string
+    {
+        $modelId = self::stripModelPrefix($modelId);
+        return self::RETIRED_MODEL_REPLACEMENTS[$modelId] ?? $modelId;
+    }
+
+    /**
+     * Removes a leading `models/` prefix from a model ID.
+     *
+     * @since 1.3.2
+     *
+     * @param string $modelId The model ID.
+     * @return string The model ID without the prefix.
+     */
+    private static function stripModelPrefix(string $modelId): string
+    {
+        return str_starts_with($modelId, 'models/') ? substr($modelId, 7) : $modelId;
+    }
+
+    /**
      * {@inheritDoc}
      *
      * @since 1.0.0
